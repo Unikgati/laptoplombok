@@ -226,16 +226,13 @@ body.dark .header {
 
 .logo img {
     /* Make logos scale proportionally and responsively.
-       - Do not force width:100% here (that can stretch if a height is constrained)
-       - Use max-height so logos remain visually consistent across layouts
-       - Use clamp() to provide a sensible min / preferred / max height that adapts to viewport
-       - object-fit: contain keeps intrinsic aspect ratio when browsers need to fit the bitmap
+       - SVG files need explicit height since they don't have intrinsic dimensions
+       - Use height instead of max-height for consistent sizing
+       - width: auto maintains aspect ratio
     */
-    height: auto;
+    height: clamp(28px, 3.5vw, 48px);
     width: auto;
-    max-width: 100%;
-    max-height: clamp(28px, 3.5vw, 48px);
-    /* scales between 28px and 48px based on viewport */
+    max-width: 180px;
     object-fit: contain;
     display: block;
 }
