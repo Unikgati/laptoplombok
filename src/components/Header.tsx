@@ -42,9 +42,6 @@ export const Header: React.FC<HeaderProps> = ({ setPage, appSettings, setAppSett
     ? appSettings.logoDarkUrl || appSettings.logoLightUrl
     : appSettings.logoLightUrl || appSettings.logoDarkUrl;
 
-  // Debug: log logo URLs
-  console.log('[Header] Logo debug:', { logoUrl, logoLightUrl: appSettings.logoLightUrl, logoDarkUrl: appSettings.logoDarkUrl, theme });
-
   // Prefetch both logo variants so switching theme only re-requests the small logo images
   React.useEffect(() => {
     const urls = [appSettings.logoLightUrl, appSettings.logoDarkUrl].filter(Boolean) as string[];
