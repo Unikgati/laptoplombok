@@ -112,17 +112,11 @@ export default async function handler(req, res) {
       const escaped = arr.map(v => String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"'));
       return `{${escaped.join(',')}}`;
     };
-    // Convert array fields to PostgreSQL array literal format
+    // Convert array fields to PostgreSQL array literal format (for text[] columns)
     if ('categories' in safePayload && Array.isArray(safePayload.categories)) safePayload.categories = toPgArrayLiteral(safePayload.categories);
     if ('gallery_public_ids' in safePayload && Array.isArray(safePayload.gallery_public_ids)) safePayload.gallery_public_ids = toPgArrayLiteral(safePayload.gallery_public_ids);
-    // Ensure features remains JSON (stringify if array)
-    if ('features' in safePayload && Array.isArray(safePayload.features)) {
-      try { safePayload.features = JSON.stringify(safePayload.features); } catch (e) { /* ignore */ }
-    }
-    // Ensure accessories remains JSON (stringify if array)
-    if ('accessories' in safePayload && Array.isArray(safePayload.accessories)) {
-      try { safePayload.accessories = JSON.stringify(safePayload.accessories); } catch (e) { /* ignore */ }
-    }
+    if ('features' in safePayload && Array.isArray(safePayload.features)) safePayload.features = toPgArrayLiteral(safePayload.features);
+    if ('accessories' in safePayload && Array.isArray(safePayload.accessories)) safePayload.accessories = toPgArrayLiteral(safePayload.accessories);
 
     // normalize in_stock to boolean if string/number provided
     if ('in_stock' in safePayload) {

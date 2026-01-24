@@ -276,16 +276,28 @@ export async function upsertLaptop(laptop: any): Promise<any> {
   const supabase = getSupabaseClient();
   const payload: any = {};
   const idToUse = (laptop && laptop.id && laptop.id !== 0) ? laptop.id : Date.now();
+
+  // Helper: convert camelCase to snake_case
+  const toSnakeCase = (str: string) => str.replace(/([A-Z])/g, '_$1').toLowerCase();
+
+  // Explicit key mappings (client fallback)
+  const keyMap: Record<string, string> = {
+    imagePublicId: 'image_public_id',
+    galleryPublicIds: 'gallery_public_ids',
+    inStock: 'in_stock',
+    displayInch: 'display_inch',
+    imageUrl: 'imageurl',
+    galleryImages: 'galleryimages',
+  };
+
   Object.keys(laptop).forEach(k => {
-    if (k === 'imagePublicId') {
-      payload['image_public_id'] = (laptop as any)[k];
-    } else if (k === 'galleryPublicIds') {
-      payload['gallery_public_ids'] = (laptop as any)[k];
-    } else if (k === 'inStock') {
-      payload['in_stock'] = (laptop as any)[k];
+    if (keyMap[k]) {
+      payload[keyMap[k]] = (laptop as any)[k];
+    } else if (k === 'id') {
+      payload['id'] = (laptop as any)[k];
     } else {
-      const newKey = k === 'id' ? 'id' : k.toLowerCase();
-      payload[newKey] = (laptop as any)[k];
+      // fallback: convert to snake_case
+      payload[toSnakeCase(k)] = (laptop as any)[k];
     }
   });
   payload.id = idToUse;
