@@ -20,7 +20,7 @@ import { WishlistPage } from './pages/WishlistPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import Loading from './components/Loading';
-import { LaptopDetailSkeleton } from './components/DetailSkeletons';
+import { LaptopDetailSkeleton, BlogDetailSkeleton } from './components/DetailSkeletons';
 
 const AdminLayout = React.lazy(() => import('./pages/admin/AdminLayout').then(module => ({ default: module.AdminLayout })));
 
@@ -35,9 +35,9 @@ const BlogDetailWrapper: React.FC<{ blogPosts: BlogPost[]; setPage: (p: Page) =>
     if (post) setPage('blogDetail');
   }, [post, setPage]);
 
-  // Show loading while data is being fetched
+  // Show skeleton while data is being fetched
   if (isLoading && !post) {
-    return <Loading />;
+    return <BlogDetailSkeleton />;
   }
 
   return post
