@@ -67,26 +67,34 @@ export default async function handler(req, res) {
       imagePublicId: 'image_public_id',
       galleryPublicIds: 'gallery_public_ids',
       price: 'price',
-      inclusions: 'inclusions',
-      categories: 'categories'
+      inclusions: 'accessories', // map inclusions to accessories (schema column)
+      categories: 'categories',
+      // spec fields
+      ram: 'ram',
+      storage: 'storage',
+      cpu: 'cpu',
+      displayInch: 'display_inch',
+      display_inch: 'display_inch',
+      condition: 'condition',
+      features: 'features',
+      accessories: 'accessories',
+      brand: 'brand',
+      grade: 'grade',
+      // inventory
+      inStock: 'in_stock',
+      in_stock: 'in_stock',
+      // timestamps
+      createdAt: 'created_at',
+      updatedAt: 'updated_at',
     };
 
-    // map new spec fields
-    keyMap.ram = 'ram';
-    keyMap.storage = 'storage';
-    keyMap.cpu = 'cpu';
-    keyMap.displayInch = 'display_inch';
-    keyMap.condition = 'condition';
-    keyMap.features = 'features';
-    keyMap.accessories = 'accessories';
-    keyMap.brand = 'brand';
-    keyMap.grade = 'grade';
-    // inventory
-    keyMap.inStock = 'in_stock';
+    // Helper: convert camelCase to snake_case
+    const toSnakeCase = (str) => str.replace(/([A-Z])/g, '_$1').toLowerCase();
 
     const safePayload = {};
     for (const srcKey of Object.keys(payload)) {
-      const normalized = keyMap[srcKey] || srcKey.toLowerCase();
+      // Use keyMap if exists, otherwise convert to snake_case
+      const normalized = keyMap[srcKey] || toSnakeCase(srcKey);
       safePayload[normalized] = payload[srcKey];
     }
 
@@ -104,7 +112,7 @@ export default async function handler(req, res) {
       const escaped = arr.map(v => String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"'));
       return `{${escaped.join(',')}}`;
     };
-    if ('inclusions' in safePayload && Array.isArray(safePayload.inclusions)) safePayload.inclusions = toPgArrayLiteral(safePayload.inclusions);
+    // Convert array fields to PostgreSQL array literal format
     if ('categories' in safePayload && Array.isArray(safePayload.categories)) safePayload.categories = toPgArrayLiteral(safePayload.categories);
     if ('gallery_public_ids' in safePayload && Array.isArray(safePayload.gallery_public_ids)) safePayload.gallery_public_ids = toPgArrayLiteral(safePayload.gallery_public_ids);
     // Ensure features remains JSON (stringify if array)
