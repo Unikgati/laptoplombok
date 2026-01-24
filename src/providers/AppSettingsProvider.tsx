@@ -88,11 +88,20 @@ export const AppSettingsProvider: React.FC<{ children: React.ReactNode }> = ({ c
         return () => { mounted = false; };
     }, []);
 
-    // Apply accent color CSS vars
+    // Apply accent color CSS vars (including gradient)
     useEffect(() => {
         const root = document.documentElement;
-        root.style.setProperty('--accent', appSettings.accentColor);
-        root.style.setProperty('--accent-hover', shadeColor(appSettings.accentColor, -15));
+        const baseColor = appSettings.accentColor;
+
+        // Generate gradient color stops from base color
+        const darkColor = shadeColor(baseColor, -25);   // 25% darker for gradient start
+        const lightColor = shadeColor(baseColor, 40);   // 40% lighter for gradient end
+
+        root.style.setProperty('--accent', baseColor);
+        root.style.setProperty('--accent-hover', shadeColor(baseColor, -15));
+        root.style.setProperty('--accent-dark', darkColor);
+        root.style.setProperty('--accent-light', lightColor);
+        root.style.setProperty('--accent-gradient', `linear-gradient(135deg, ${darkColor} 0%, ${lightColor} 100%)`);
     }, [appSettings.accentColor]);
 
     // Update favicons
