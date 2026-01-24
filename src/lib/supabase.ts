@@ -164,6 +164,80 @@ export async function fetchLaptops(opts?: { includeOutOfStock?: boolean }): Prom
   return (data || []).map(mapRow);
 }
 
+// --- Paginated Laptops (Production-Ready) ---
+export interface PaginatedResult<T> {
+  data: T[];
+  hasMore: boolean;
+  total: number;
+  page: number;
+}
+
+const mapLaptopRow = (row: any) => ({
+  ...row,
+  imageUrl: row.imageurl ?? row.imageUrl ?? '',
+  galleryImages: row.galleryimages ?? row.galleryImages ?? row.gallery_images ?? null,
+  imagePublicId: row.image_public_id ?? row.imagepublicid ?? null,
+  galleryPublicIds: row.gallery_public_ids ?? row.gallerypublicids ?? row.gallery_publicids ?? null,
+  ram: row.ram ?? null,
+  storage: row.storage ?? null,
+  cpu: row.cpu ?? null,
+  displayInch: row.display_inch ?? row.displayInch ?? row.displayinch ?? null,
+  condition: row.condition ?? null,
+  inStock: row.in_stock ?? row.inStock ?? null,
+  grade: row.grade ?? null,
+  features: row.features ?? null,
+  accessories: row.accessories ?? null,
+  created_at: row.created_at ?? row.createdAt ?? null,
+});
+
+export async function fetchLaptopsPaginated(
+  page: number = 1,
+  limit: number = 12,
+  options?: {
+    category?: string;
+    search?: string;
+    includeOutOfStock?: boolean;
+  }
+): Promise<PaginatedResult<SupabaseLaptop>> {
+  const supabase = getSupabaseClient();
+  const offset = (page - 1) * limit;
+
+  let query = supabase
+    .from('laptops')
+    .select('*', { count: 'exact' })
+    .order('created_at', { ascending: false })
+    .range(offset, offset + limit - 1);
+
+  // Filter by stock status
+  if (!options?.includeOutOfStock) {
+    query = query.eq('in_stock', true);
+  }
+
+  // Server-side search
+  if (options?.search && options.search.trim()) {
+    const searchTerm = options.search.trim().toLowerCase();
+    query = query.or(`name.ilike.%${searchTerm}%,description.ilike.%${searchTerm}%,brand.ilike.%${searchTerm}%`);
+  }
+
+  // Category filter
+  if (options?.category && options.category !== 'Semua') {
+    query = query.contains('categories', [options.category]);
+  }
+
+  const { data, error, count } = await query;
+  if (error) throw error;
+
+  const total = count || 0;
+  const hasMore = offset + limit < total;
+
+  return {
+    data: (data || []).map(mapLaptopRow),
+    hasMore,
+    total,
+    page,
+  };
+}
+
 export async function upsertLaptop(laptop: any): Promise<any> {
   const isBrowser = typeof window !== 'undefined';
   if (isBrowser) {
