@@ -288,7 +288,7 @@ export async function fetchAppSettings(): Promise<any | null> {
       const row = publicData as any;
       return {
         theme: row.theme ?? 'light',
-        accentColor: row.accentcolor ?? '#3182ce',
+        accentColor: row.accentcolor ?? '#0066FF',
         brandName: row.brandname ?? 'Saba Computer',
         tagline: row.tagline ?? '',
         logoLightUrl: row.logolighturl ?? '',
@@ -321,7 +321,7 @@ export async function fetchAppSettings(): Promise<any | null> {
   if (!row) return null;
   return {
     theme: row.theme ?? 'light',
-    accentColor: row.accentcolor ?? '#3182ce',
+    accentColor: row.accentcolor ?? '#0066FF',
     brandName: row.brandname ?? 'Saba Computer',
     tagline: row.tagline ?? '',
     logoLightUrl: row.logolighturl ?? '',
@@ -365,7 +365,7 @@ export async function upsertAppSettings(settings: any): Promise<any | null> {
       if (row) {
         return {
           theme: row.theme ?? 'light',
-          accentColor: row.accentcolor ?? '#3182ce',
+          accentColor: row.accentcolor ?? '#0066FF',
           brandName: row.brandname ?? 'Saba Computer',
           tagline: row.tagline ?? '',
           logoLightUrl: row.logolighturl ?? '',
@@ -424,7 +424,7 @@ export async function upsertAppSettings(settings: any): Promise<any | null> {
   if (!row) return null;
   return {
     theme: row.theme ?? 'light',
-    accentColor: row.accentcolor ?? '#3182ce',
+    accentColor: row.accentcolor ?? '#0066FF',
     brandName: row.brandname ?? 'Saba Computer',
     tagline: row.tagline ?? '',
     logoLightUrl: row.logolighturl ?? '',

@@ -4,7 +4,7 @@ import { fetchAppSettings, upsertAppSettings } from '../lib/supabase';
 
 const defaultSettings: AppSettings = {
     theme: 'light',
-    accentColor: '#3182ce',
+    accentColor: '#0066FF',
     brandName: '',
     tagline: '',
     logoLightUrl: '',
