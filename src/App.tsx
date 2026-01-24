@@ -20,6 +20,7 @@ import { WishlistPage } from './pages/WishlistPage';
 import { ContactPage } from './pages/ContactPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import Loading from './components/Loading';
+import { LaptopDetailSkeleton } from './components/DetailSkeletons';
 
 const AdminLayout = React.lazy(() => import('./pages/admin/AdminLayout').then(module => ({ default: module.AdminLayout })));
 
@@ -57,7 +58,7 @@ const LaptopDetailWrapper: React.FC<{ laptops: Laptop[]; setPage: (p: Page) => v
 
   // Show skeleton while data is being fetched
   if (isLoading && !laptop) {
-    return <Loading />;
+    return <LaptopDetailSkeleton />;
   }
 
   if (laptop) {
