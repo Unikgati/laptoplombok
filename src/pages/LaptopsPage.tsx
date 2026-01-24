@@ -19,11 +19,17 @@ export const LaptopsPage: React.FC<LaptopsPageProps> = ({ onViewDetail, onBuyNow
     loadMore,
     filterByCategory,
     currentCategory,
+    reset,
     isLoading
   } = usePaginatedLaptops();
 
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  // Reset search filter when entering LaptopsPage
+  useEffect(() => {
+    reset();
+  }, [reset]);
 
   // Get unique categories from loaded laptops
   const categories = useMemo(() => {
