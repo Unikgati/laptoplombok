@@ -6,9 +6,10 @@
     --font-primary: 'Plus Jakarta Sans', 'Poppins', sans-serif;
     --font-secondary: 'Plus Jakarta Sans', 'Inter', sans-serif;
 
-    /* Accent Color - This will be set dynamically via JS */
-    --accent: #3182ce;
-    --accent-hover: #2b6cb0;
+    /* Accent Color - Blue Gradient Theme */
+    --accent: #0066FF;
+    --accent-hover: #0052D4;
+    --accent-gradient: linear-gradient(135deg, #0052D4 0%, #00A3FF 100%);
 
     /* Light Theme */
     --bg-primary-light: #ffffff;
@@ -121,12 +122,12 @@ a {
 }
 
 .btn-primary {
-    background-color: var(--accent);
+    background: var(--accent-gradient);
     color: white;
 }
 
 .btn-primary:hover {
-    background-color: var(--accent-hover);
+    background: linear-gradient(135deg, #003DB3 0%, #0086D6 100%);
 }
 
 .btn-secondary {
