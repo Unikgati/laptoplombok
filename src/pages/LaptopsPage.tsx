@@ -111,7 +111,7 @@ export const LaptopsPage: React.FC<LaptopsPageProps> = ({ onViewDetail, onBuyNow
                   laptop={l}
                   onViewDetail={onViewDetail}
                   onBuyNow={onBuyNow}
-                  showCategories={false}
+                  showCategories={true}
                 />
               ))}
 

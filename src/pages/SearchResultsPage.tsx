@@ -79,7 +79,7 @@ export const SearchResultsPage: React.FC<SearchResultsPageProps> = ({ query, set
                                     key={l.id}
                                     laptop={l}
                                     onViewDetail={handleViewDetail}
-                                    showCategories={false}
+                                    showCategories={true}
                                 />
                             ))}
 
