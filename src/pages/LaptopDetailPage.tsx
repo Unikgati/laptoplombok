@@ -234,7 +234,7 @@ export const LaptopDetailPage: React.FC<LaptopDetailPageProps> = ({ laptop, setP
               // fallback default
               if (!whatsappNumber) whatsappNumber = '6281234567890';
               const clean = String(whatsappNumber).replace(/\D/g, '');
-              const message = `Saya ingin bertanya tentang ${laptop?.name || 'produk'} ini. -www.laptopsiswa.net-`;
+              const message = `Saya ingin bertanya tentang ${laptop?.name || 'produk'} ini. -www.laptoplombok.web.id-`;
               const url = `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
               return (
                 <a href={url} className="btn btn-primary btn-large" target="_blank" rel="noopener noreferrer">Chat</a>
