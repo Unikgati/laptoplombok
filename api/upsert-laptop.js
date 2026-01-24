@@ -78,6 +78,9 @@ export default async function handler(req, res) {
     keyMap.displayInch = 'display_inch';
     keyMap.condition = 'condition';
     keyMap.features = 'features';
+    keyMap.accessories = 'accessories';
+    keyMap.brand = 'brand';
+    keyMap.grade = 'grade';
     // inventory
     keyMap.inStock = 'in_stock';
 
@@ -107,6 +110,10 @@ export default async function handler(req, res) {
     // Ensure features remains JSON (stringify if array)
     if ('features' in safePayload && Array.isArray(safePayload.features)) {
       try { safePayload.features = JSON.stringify(safePayload.features); } catch (e) { /* ignore */ }
+    }
+    // Ensure accessories remains JSON (stringify if array)
+    if ('accessories' in safePayload && Array.isArray(safePayload.accessories)) {
+      try { safePayload.accessories = JSON.stringify(safePayload.accessories); } catch (e) { /* ignore */ }
     }
 
     // normalize in_stock to boolean if string/number provided

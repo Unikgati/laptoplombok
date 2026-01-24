@@ -26,6 +26,7 @@ interface DataContextType {
     isLoading: boolean;
     fetchStatus: { laptops?: string; blogs?: string };
     refresh: () => Promise<void>;
+    refreshForAdmin: () => Promise<void>;
     saveLaptop: (laptop: Laptop) => Promise<Laptop | undefined>;
     removeLaptop: (id: number) => Promise<void>;
     saveBlogPost: (post: BlogPost) => Promise<void>;
@@ -117,12 +118,12 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
         await fetchPaginated(1, '', 'Semua', false);
     }, [fetchPaginated]);
 
-    // Legacy refresh (all data for admin)
+    // Public refresh (excludes out-of-stock for public pages)
     const refresh = useCallback(async () => {
         if (!useSupabase()) return;
         try {
             const [remoteLaptops, remoteBlogs] = await Promise.all([
-                fetchLaptops({ includeOutOfStock: true }),
+                fetchLaptops({ includeOutOfStock: false }), // Exclude out-of-stock for public
                 fetchBlogPosts(),
             ]);
             if (Array.isArray(remoteLaptops)) {
@@ -135,6 +136,28 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
             }
         } catch (err) {
             console.warn('Data refresh failed', err);
+            setFetchStatus({ laptops: 'error', blogs: 'error' });
+        }
+    }, []);
+
+    // Admin refresh (includes out-of-stock for admin pages)
+    const refreshForAdmin = useCallback(async () => {
+        if (!useSupabase()) return;
+        try {
+            const [remoteLaptops, remoteBlogs] = await Promise.all([
+                fetchLaptops({ includeOutOfStock: true }), // Include out-of-stock for admin
+                fetchBlogPosts(),
+            ]);
+            if (Array.isArray(remoteLaptops)) {
+                setLaptops(remoteLaptops as Laptop[]);
+                setFetchStatus(prev => ({ ...prev, laptops: `ok (${remoteLaptops.length})` }));
+            }
+            if (Array.isArray(remoteBlogs)) {
+                setBlogPosts(remoteBlogs as unknown as BlogPost[]);
+                setFetchStatus(prev => ({ ...prev, blogs: `ok (${remoteBlogs.length})` }));
+            }
+        } catch (err) {
+            console.warn('Admin data refresh failed', err);
             setFetchStatus({ laptops: 'error', blogs: 'error' });
         }
     }, []);
@@ -236,6 +259,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 isLoading,
                 fetchStatus,
                 refresh,
+                refreshForAdmin,
                 saveLaptop,
                 removeLaptop,
                 saveBlogPost,
