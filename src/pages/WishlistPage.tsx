@@ -16,11 +16,10 @@ export const WishlistPage: React.FC<WishlistPageProps> = ({ setPage, allLaptops 
     const wishlistedLaptops = allLaptops.filter(l => wishlist.includes(l.id));
     const navigate = useNavigate();
 
-    // Cleanup stale wishlist IDs when laptops are loaded
+    // Cleanup stale wishlist IDs when laptops are loaded (removes out-of-stock)
     useEffect(() => {
         if (allLaptops.length > 0) {
-            const validIds = allLaptops.map(l => l.id);
-            cleanupStaleIds(validIds);
+            cleanupStaleIds(allLaptops);
         }
     }, [allLaptops, cleanupStaleIds]);
 

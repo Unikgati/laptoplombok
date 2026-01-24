@@ -13,7 +13,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ setPage, appSettings, setAppSettings, isAuthenticated = false }) => {
-  const { wishlist } = useWishlist();
+  const { wishlist, getInStockWishlistCount } = useWishlist();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
 
@@ -82,9 +82,9 @@ export const Header: React.FC<HeaderProps> = ({ setPage, appSettings, setAppSett
             </ul>
           </nav>
           <div className="header-actions">
-            <button className="wishlist-indicator" onClick={() => { try { setPage && setPage('wishlist'); } catch { }; navigate('/wishlist'); }} aria-label={`Wishlist, ${wishlist.length} items`}>
+            <button className="wishlist-indicator" onClick={() => { try { setPage && setPage('wishlist'); } catch { }; navigate('/wishlist'); }} aria-label={`Wishlist, ${getInStockWishlistCount()} items`}>
               <HeartIcon />
-              {wishlist.length > 0 && <span className="wishlist-count">{wishlist.length}</span>}
+              {getInStockWishlistCount() > 0 && <span className="wishlist-count">{getInStockWishlistCount()}</span>}
             </button>
             <button
               className="theme-toggle"

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { Routes, Route, useNavigate, useParams, useLocation } from 'react-router-dom';
 import { ToastProvider } from './components/Toast';
-import { WishlistProvider } from './contexts/WishlistContext';
+import { WishlistProvider, useWishlist } from './contexts/WishlistContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { AuthProvider, useAuth } from './providers/AuthProvider';
 import { DataProvider, useData } from './providers/DataProvider';
@@ -84,9 +84,17 @@ const AppRoutes: React.FC = () => {
   const { isAuthenticated, login, logout } = useAuth();
   const { laptops, blogPosts, isLoading, refresh, saveLaptop, removeLaptop, saveBlogPost, removeBlogPost } = useData();
   const { appSettings, setAppSettings, saveSettings } = useAppSettings();
+  const { cleanupStaleIds } = useWishlist();
 
   const [page, setPage] = useState<Page>('home');
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Initialize wishlist in-stock count when laptops are loaded
+  useEffect(() => {
+    if (laptops.length > 0) {
+      cleanupStaleIds(laptops);
+    }
+  }, [laptops, cleanupStaleIds]);
 
   // Scroll to top on page change
   useEffect(() => {
