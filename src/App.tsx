@@ -87,14 +87,6 @@ const AppRoutes: React.FC = () => {
 
   const [page, setPage] = useState<Page>('home');
   const [searchQuery, setSearchQuery] = useState('');
-  const [homeIsLoading, setHomeIsLoading] = useState(false);
-
-  // Simulate initial home load for skeleton preview
-  useEffect(() => {
-    setHomeIsLoading(true);
-    const t = setTimeout(() => setHomeIsLoading(false), 1500);
-    return () => clearTimeout(t);
-  }, []);
 
   // Scroll to top on page change
   useEffect(() => {
@@ -149,7 +141,7 @@ const AppRoutes: React.FC = () => {
                 laptops={laptops}
                 blogPosts={blogPosts}
                 appSettings={appSettings}
-                isLoading={homeIsLoading || isLoading}
+                isLoading={isLoading}
               />
             }
           />
@@ -159,7 +151,7 @@ const AppRoutes: React.FC = () => {
               <BlogPage
                 blogPosts={blogPosts}
                 onViewDetail={handleViewBlogDetail}
-                isLoading={homeIsLoading || isLoading}
+                isLoading={isLoading}
                 brandName={appSettings.brandName}
               />
             }
@@ -173,7 +165,7 @@ const AppRoutes: React.FC = () => {
                 allLaptops={laptops}
                 onViewDetail={(l) => { setPage('laptopDetail'); navigate(`/laptops/${l.slug || l.id}`); }}
                 onBuyNow={() => { }}
-                isLoading={homeIsLoading || isLoading}
+                isLoading={isLoading}
               />
             }
           />
