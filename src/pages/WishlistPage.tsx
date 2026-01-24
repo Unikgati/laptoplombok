@@ -3,13 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { Page, Laptop } from '../types';
 import { useWishlist } from '../contexts/WishlistContext';
 import { LaptopCard } from '../components/LaptopCard';
+import LaptopSkeleton from '../components/LaptopSkeleton';
 
 interface WishlistPageProps {
     setPage: (page: Page) => void;
     allLaptops: Laptop[];
+    isLoading?: boolean;
 }
 
-export const WishlistPage: React.FC<WishlistPageProps> = ({ setPage, allLaptops = [] }) => {
+export const WishlistPage: React.FC<WishlistPageProps> = ({ setPage, allLaptops = [], isLoading = false }) => {
     const { wishlist, cleanupStaleIds } = useWishlist();
     const wishlistedLaptops = allLaptops.filter(l => wishlist.includes(l.id));
     const navigate = useNavigate();
@@ -21,6 +23,23 @@ export const WishlistPage: React.FC<WishlistPageProps> = ({ setPage, allLaptops 
             cleanupStaleIds(validIds);
         }
     }, [allLaptops, cleanupStaleIds]);
+
+    // Show skeleton while loading
+    if (isLoading && allLaptops.length === 0) {
+        return (
+            <div className="page-container">
+                <div className="container">
+                    <div className="page-header">
+                        <h1>Wishlist Saya</h1>
+                        <p>Memuat produk...</p>
+                    </div>
+                    <div className="destinations-grid homepage-grid">
+                        {Array.from({ length: 4 }).map((_, i) => <LaptopSkeleton key={i} />)}
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="page-container">
@@ -54,3 +73,5 @@ export const WishlistPage: React.FC<WishlistPageProps> = ({ setPage, allLaptops 
         </div>
     );
 };
+
+export default WishlistPage;

@@ -24,7 +24,7 @@ import Loading from './components/Loading';
 const AdminLayout = React.lazy(() => import('./pages/admin/AdminLayout').then(module => ({ default: module.AdminLayout })));
 
 // Route wrapper for blog detail
-const BlogDetailWrapper: React.FC<{ blogPosts: BlogPost[]; setPage: (p: Page) => void }> = ({ blogPosts, setPage }) => {
+const BlogDetailWrapper: React.FC<{ blogPosts: BlogPost[]; setPage: (p: Page) => void; isLoading: boolean }> = ({ blogPosts, setPage, isLoading }) => {
   const params = useParams();
   const slug = params.slug || '';
   const id = Number(slug.split('-')[0]);
@@ -34,13 +34,18 @@ const BlogDetailWrapper: React.FC<{ blogPosts: BlogPost[]; setPage: (p: Page) =>
     if (post) setPage('blogDetail');
   }, [post, setPage]);
 
+  // Show loading while data is being fetched
+  if (isLoading && !post) {
+    return <Loading />;
+  }
+
   return post
     ? <BlogDetailPage post={post} setPage={setPage} />
     : <div className="page-container container"><h1>Artikel tidak ditemukan</h1></div>;
 };
 
 // Route wrapper for laptop detail
-const LaptopDetailWrapper: React.FC<{ laptops: Laptop[]; setPage: (p: Page) => void }> = ({ laptops, setPage }) => {
+const LaptopDetailWrapper: React.FC<{ laptops: Laptop[]; setPage: (p: Page) => void; isLoading: boolean }> = ({ laptops, setPage, isLoading }) => {
   const params = useParams();
   const slug = params.slug || '';
   const id = Number(slug.split('-')[0]);
@@ -49,6 +54,11 @@ const LaptopDetailWrapper: React.FC<{ laptops: Laptop[]; setPage: (p: Page) => v
   useEffect(() => {
     if (laptop) setPage('laptopDetail');
   }, [laptop, setPage]);
+
+  // Show skeleton while data is being fetched
+  if (isLoading && !laptop) {
+    return <Loading />;
+  }
 
   if (laptop) {
     return <LaptopDetailPage laptop={laptop} setPage={setPage} onBuyNow={() => { }} />;
@@ -153,8 +163,8 @@ const AppRoutes: React.FC = () => {
               />
             }
           />
-          <Route path="/blog/:slug" element={<BlogDetailWrapper blogPosts={blogPosts} setPage={setPage} />} />
-          <Route path="/laptops/:slug" element={<LaptopDetailWrapper laptops={laptops} setPage={setPage} />} />
+          <Route path="/blog/:slug" element={<BlogDetailWrapper blogPosts={blogPosts} setPage={setPage} isLoading={isLoading} />} />
+          <Route path="/laptops/:slug" element={<LaptopDetailWrapper laptops={laptops} setPage={setPage} isLoading={isLoading} />} />
           <Route
             path="/laptops"
             element={
@@ -167,7 +177,7 @@ const AppRoutes: React.FC = () => {
             }
           />
           <Route path="/search" element={<SearchResultsPage query={searchQuery} setPage={setPage} allLaptops={laptops} />} />
-          <Route path="/wishlist" element={<WishlistPage setPage={setPage} allLaptops={laptops} />} />
+          <Route path="/wishlist" element={<WishlistPage setPage={setPage} allLaptops={laptops} isLoading={isLoading} />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route
             path="/admin/*"
